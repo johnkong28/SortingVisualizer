@@ -34,7 +34,14 @@ public class InsertionSort implements SortAlgorithm {
 
     @Override
     public void sort(SortArray arr) {
-
+        int size = arr.size();
+        for (int i = 1; i < size; i++){
+            for (int j = 0; j <= i; j++){
+                if (arr.less(i,j)){
+                    arr.swap(i,j);
+                }
+            }
+        }
     }
 
 }

@@ -31,6 +31,15 @@ public class SelectionSort implements SortAlgorithm {
     @Override
     public void sort(SortArray arr) {
         // TODO: write selection sort here
+        for (int i = 0; i < arr.size(); i++){
+            int smallest = i;
+            for (int j = i; j < arr.size(); j++){
 
+                if (arr.less(j,smallest)){
+                    smallest = j;
+                }
+            }
+            arr.swap(smallest,i);
+        }
     }
 }
