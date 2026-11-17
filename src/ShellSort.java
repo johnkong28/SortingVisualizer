@@ -33,7 +33,30 @@ public class ShellSort implements SortAlgorithm {
 
     @Override
     public void sort(SortArray arr) {
-        // TODO: write shell sort here
+        int haych = 0;
+        for (int i = 0; i < arr.size(); i = 3*i + 1){
+            haych = i;
+        }
+        haych = haych*3+1;
+        int size = arr.size();
+        while (haych > 0){
+            for (int i = 0; i < haych; i++){
+                for (int j = i; j < size; j += haych){
+                    int original = j;
+                    while (original >= haych){
+                        if (arr.less(original,original-haych)){
+                            arr.swap(original-haych,original);
+                            original = original-haych;
+                        } else {
+                            original = original-haych;
+                            break;
+                        }
 
+                    }
+                }
+            }
+            haych = haych/3;
+
+        }
     }
 }
