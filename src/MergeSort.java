@@ -42,6 +42,45 @@ public class MergeSort implements SortAlgorithm {
     @Override
     public void sort(SortArray arr) {
         // TODO: write merge sort here (add helper methods below)
+        Item[] temp = new Item[arr.size()];
+        mergeSort(arr, temp, 0, arr.size()-1);
+
+
+    }
+    private void mergeSort(SortArray arr, Item[] temp, int lo, int hi){
+        if (lo >= hi) return;
+        int mid = lo + (hi-lo)/2;
+        mergeSort(arr,temp,lo,mid);
+        mergeSort(arr,temp,mid+1,hi);
+        merge(arr,temp,lo,mid,hi);
+    }
+    private void merge(SortArray arr, Item[] temp, int lo, int mid, int hi){
+        for (int i = lo; i <= hi; i++){
+            temp[i] = arr.get(i);
+        }
+        int loughest = lo; int middole = mid+1;
+        int offset = loughest;
+        while (loughest <= mid && middole <= hi) {
+            if (arr.less(temp[loughest], temp[middole])){
+                arr.set(offset, temp[loughest]);
+                loughest++;
+            } else {
+                arr.set(offset, temp[middole]);
+                middole++;
+            }
+            offset++;
+        }
+
+            while (middole <= hi){
+                arr.set(offset, temp[middole]);
+                middole++;
+                offset++;
+            }
+            while (loughest <= mid){
+                arr.set(offset, temp[loughest]);
+                offset++;
+                loughest++;
+            }
 
     }
 }
