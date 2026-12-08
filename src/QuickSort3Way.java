@@ -64,7 +64,7 @@ private int[] partition(SortArray arr, int lo, int hi) {
     int i = lo+1;
     int gt = hi;
     Item pivot = arr.get(lo);
-    while (i < gt) {
+    while (i <= gt) {
         if (arr.less(arr.get(i),pivot)){
             arr.swap(i,lt);
             i++; lt++;
@@ -78,6 +78,6 @@ private int[] partition(SortArray arr, int lo, int hi) {
 
 
     }
-    return new int[] {lo, hi}; // DELETE this line once you've written partition.
+    return new int[] {lt, gt}; // DELETE this line once you've written partition.
 }
 }
